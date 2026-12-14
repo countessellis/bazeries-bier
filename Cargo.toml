@@ -1,0 +1,50 @@
+[package]
+name = "bazeries-biar"
+license = "MIT"
+authors = ["Bethany Davis <ellis@despoena.com>"]
+description = "An AI API proxy with a key vault and request format conversion."
+repository = "https://github.com/countessellis/bazeries-biar"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "bazeries_bier"
+path = "src/lib.rs"
+
+[dependencies]
+crossbeam-channel = "0.5"
+env_logger = "0.11"
+log = "0.4"
+mimalloc = "0.1"
+nu-ansi-term = "0.50"
+openssl = { version = "0.10", features = ["vendored"] }
+regex = "1.13"
+rpassword = "7.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tar = "0.4"
+tiny_http = "0.12"
+ureq = "3.4"
+url = "2.5"
+zstd = "0.14"
+#ellis-std = { git = "https://github.com/countessellis/ellis-std", branch = "prime" }
+ellis-std = { version = "0.1", path = "../ellis-std" }
+
+[build-dependencies]
+chrono = "0.4"
+
+[profile.dev]
+opt-level = 1
+debug = true
+
+[profile.release]
+opt-level = 3
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
+debug-assertions = false
+overflow-checks = false
+package."*".opt-level = "s"
+
