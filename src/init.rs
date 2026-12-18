@@ -20,6 +20,7 @@ pub fn run() {
           return;
         },
       };
+      loop {}
     },
     Mode::Help => {
       let help: Help = Help::new();
