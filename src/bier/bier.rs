@@ -1,4 +1,4 @@
-use crossbeam_channel::{bounded,unbounded};
+use crossbeam_channel::{unbounded,Sender};
 use std::{
   thread,
   time::Duration,
@@ -21,7 +21,7 @@ use crate::defaults::*;
 
 pub(crate) struct Bier {
   pub(crate) config: Config,
-  pub(crate) vault:  SecretsDB,
+  pub(crate) vault:  Sender<SubsystemRequest>,
 }
 
 impl Bier {
@@ -29,13 +29,14 @@ impl Bier {
     log::info!("Initializing {}...",APP_NAME);
     let config: Config = config::init();
     log::debug!("{}",config);
-    let vault: SecretsDB = match SecretsDB::new(&config.get("vault_path"),&"test".to_string()) {
-      Ok(vault) => vault,
+    let (tx,rx) = unbounded::<SubsystemRequest>();
+    match SecretsDB::new(&config.get("vault_path"),&"test".to_string(),rx) {
+      Ok(vault) => (),
       Err(err)  => return Err(format!("Failed to initialize vault: {}",err)),
-    };
+    }
     Ok(Self {
       config: config.clone(),
-      vault:  vault,
+      vault:  tx,
     })
   }
 }
