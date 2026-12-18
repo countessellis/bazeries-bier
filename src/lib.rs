@@ -1,6 +1,7 @@
 pub mod init;
 pub mod logger;
 
+pub(crate) mod bier;
 pub(crate) mod config;
 pub(crate) mod defaults;
 pub(crate) mod help;

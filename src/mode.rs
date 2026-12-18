@@ -8,20 +8,14 @@ use crate::util;
 
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) enum Mode {
-  Vault,
+  Bier,
   Help,
   Version,
 }
 
 impl Default for Mode {
   fn default() -> Self {
-    let bin_name: String = util::bin_name();
-    let bin_name: &str = if let Some(index) = bin_name.find(".") { &bin_name[..index] } else { &bin_name };
-    let mode: &str = if let Some(index) = bin_name.find("-") { &bin_name[index+1..] } else { DEFAULT_MODE };
-    match mode {
-      "vault" => Mode::Vault,
-      _       => Mode::Vault,
-    }
+    Mode::Bier
   }
 }
 
@@ -29,7 +23,7 @@ impl FromStr for Mode {
   type Err = &'static str;
   fn from_str(s: &str) -> Result<Self, Self::Err> {
     match s.to_lowercase().as_str() {
-      "vault"   => Ok(Mode::Vault),
+      "bier"   => Ok(Mode::Bier),
       "help"    => Ok(Mode::Help),
       "version" => Ok(Mode::Version),
       _         => Ok(Default::default()),
@@ -40,7 +34,7 @@ impl FromStr for Mode {
 impl fmt::Display for Mode {
   fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
     let mode: &str = match self {
-      Mode::Vault   => "vault",
+      Mode::Bier    => "bier",
       Mode::Help    => "help",
       Mode::Version => "version",
     };

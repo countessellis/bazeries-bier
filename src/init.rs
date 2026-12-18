@@ -1,3 +1,4 @@
+use crate::bier::*;
 use crate::help::*;
 use crate::mode::*;
 use crate::splash::*;
@@ -9,9 +10,16 @@ pub fn run() {
   log::info!("{}",version());
   let mode: Mode = Mode::mode();
   match mode {
-    Mode::Vault => {
+    Mode::Bier=> {
       println!("{}",splash());
       println!("{}",version());
+      let bier: Bier = match Bier::new() {
+        Ok(bier) => bier,
+        Err(err) => {
+          log::error!("Failed to start bier: {}",err);
+          return;
+        },
+      };
     },
     Mode::Help => {
       let help: Help = Help::new();
