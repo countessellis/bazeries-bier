@@ -20,8 +20,7 @@ pub fn run() {
           return;
         },
       };
-      bier.test();
-      loop {}
+      bier.run();
     },
     Mode::Help => {
       let help: Help = Help::new();

@@ -13,6 +13,8 @@ pub(crate) fn init() -> Config {
       ("ranas".to_string(),util::bin_name(BUILD_NAME)),
       ("cache_dir".to_string(),DEFAULT_CACHE_DIR.to_string()),
       ("path".to_string(),format!("{}/{}",DEFAULT_CACHE_DIR,DEFAULT_PATH)),
+      ("prompt".to_string(),DEFAULT_PROMPT.to_string()),
+      ("intro".to_string(),DEFAULT_INTRO.to_string()),
     ]),
     file: Some((DEFAULT_CONFIG_DIR.to_string(),DEFAULT_CONFIG_FILE.to_string())),
     ignore: vec![
@@ -25,7 +27,6 @@ pub(crate) fn init() -> Config {
       "path".to_string()
     ],
     switches: HashMap::from([
-      ("--path".to_string(),ConfigFlag::new("path",true,None))
     ]),
     flags: HashMap::new(),
   };

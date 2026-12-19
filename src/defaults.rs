@@ -38,10 +38,12 @@ pub(crate) const DEFAULT_CONFIG_FILE: &str = "bazeries-bier.cfg";
 pub(crate) const DEFAULT_CACHE_DIR:   &str = "cache";
 
 // Bazeries' Bier Defaults:
-pub(crate) const MODE_LIST:           &[&str] = &["help"];
-pub(crate) const DEFAULT_MODE:        &str    = "vault";
-pub(crate) const DEFAULT_WAIT:        u64     = 0;
-pub(crate) const DEFAULT_PATH:        &str    = "bazeries.bier";
+pub(crate) const MODE_LIST:      &[&str] = &["help"];
+pub(crate) const DEFAULT_MODE:   &str    = "vault";
+pub(crate) const DEFAULT_WAIT:   u64     = 0;
+pub(crate) const DEFAULT_PATH:   &str    = "bazeries.bier";
+pub(crate) const DEFAULT_PROMPT: &str    = "Bazeries' Bier> ";
+pub(crate) const DEFAULT_INTRO:  &str    = "Welcome to Bazeries' Bier!";
 
 // Includes:
 pub(crate) const SPLASH_COLOUR:          u8    = 88;
