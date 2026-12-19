@@ -13,13 +13,14 @@ pub fn run() {
     Mode::Bier=> {
       println!("{}",splash());
       println!("{}",version());
-      let bier: Bier = match Bier::new() {
+      let mut bier: Bier = match Bier::new() {
         Ok(bier) => bier,
         Err(err) => {
           log::error!("Failed to start bier: {}",err);
           return;
         },
       };
+      bier.test();
       loop {}
     },
     Mode::Help => {

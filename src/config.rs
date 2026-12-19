@@ -1,6 +1,7 @@
-use ellis_std::collections::{Config,ConfigFlag,Configurator,HashMap};
-
-use crate::util;
+use ellis_std::{
+  collections::{Config,ConfigFlag,Configurator,HashMap},
+  util,
+};
 
 use crate::defaults::*;
 
@@ -9,8 +10,9 @@ use crate::defaults::*;
 pub(crate) fn init() -> Config {
   let configurator = Configurator {
     defaults: HashMap::from([
-      ("ranas".to_string(),util::bin_name()),
+      ("ranas".to_string(),util::bin_name(BUILD_NAME)),
       ("cache_dir".to_string(),DEFAULT_CACHE_DIR.to_string()),
+      ("path".to_string(),format!("{}/{}",DEFAULT_CACHE_DIR,DEFAULT_PATH)),
     ]),
     file: Some((DEFAULT_CONFIG_DIR.to_string(),DEFAULT_CONFIG_FILE.to_string())),
     ignore: vec![
@@ -19,8 +21,11 @@ pub(crate) fn init() -> Config {
       "--version".to_string(),
       "-V".to_string(),
     ],
-    arguments: Vec::new(),
+    arguments: vec![
+      "path".to_string()
+    ],
     switches: HashMap::from([
+      ("--path".to_string(),ConfigFlag::new("path",true,None))
     ]),
     flags: HashMap::new(),
   };

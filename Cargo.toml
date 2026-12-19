@@ -13,14 +13,11 @@ name = "bazeries_bier"
 path = "src/lib.rs"
 
 [dependencies]
-crossbeam-channel = "0.5"
 env_logger = "0.11"
 log = "0.4"
 mimalloc = "0.1"
 nu-ansi-term = "0.50"
-openssl = { version = "0.10", features = ["vendored"] }
 regex = "1.13"
-rpassword = "7.5"
 #ellis-std = { git = "https://github.com/countessellis/ellis-std", branch = "prime", features = ["secretsdb"] }
 ellis-std = { version = "0.1", path = "../ellis-std", features = ["secretsdb"] }
 
