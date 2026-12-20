@@ -1,5 +1,5 @@
 use ellis_std::{
-  collections::{Config,ConfigFlag,Configurator,HashMap},
+  collections::{Config,Configurator,HashMap},
   util,
 };
 

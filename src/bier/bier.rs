@@ -3,7 +3,6 @@ use ellis_std::{
   collections::Config,
   databases::secretsdb::*,
   interfaces::cli::CLI,
-  protocol::*,
 };
 
 use crate::config;
@@ -39,7 +38,6 @@ impl Bier {
 
   pub(crate) fn run(&mut self) {
     loop {
-      let mut exit: bool = false;
       for request in self.listeners.channel("cli").try_iter() {
         match request.operation.downcast::<String>() {
           Ok(command) => {

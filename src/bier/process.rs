@@ -27,6 +27,21 @@ impl Bier {
           }
         } else { SubsystemResponse::Error(format!("Type is required for adding.")) }
       },
+      "get" => {
+        if parts.len() > 1 {
+          match parts[1] {
+            "secret" => {
+              if parts.len() >= 3 {
+                match SecretsDBClient::get_secret(&self.subsystems.channel("secrets"),&parts[2].to_string()) {
+                  Ok(secret) => SubsystemResponse::Text(format!("Label: '{}', Key: '{}', Value: '{}'.",parts[2],secret.key,secret.value.expose_secret())),
+                  Err(err) => SubsystemResponse::Error(format!("Failed to get secret labeled '{}': {}",parts[2],err)),
+                }
+              } else { SubsystemResponse::Error(format!("Adding a secret requires a label, a key, and the secret.")) }
+            },
+            _ => SubsystemResponse::Error(format!("Adding {} {} not implemented.",util::get_article(parts[1]),parts[1])),
+          }
+        } else { SubsystemResponse::Error(format!("Type is required for get.")) }
+      },
       "exit" => SubsystemResponse::Exit,
       _ => {
         log::error!("Command {} not implemented.",command);
