@@ -24,7 +24,12 @@ impl Bier {
     log::debug!("{}",config);
     let mut subsystems: Subsystems = Default::default();
     let mut listeners: SubsystemListeners = Default::default();
-    match SecretsDB::init(&config.get("path"),&"test".to_string(),subsystems.add("secrets")) {
+    let passphrase: PassphraseSecret = match PassphraseSecret::prompt("Please provide the passphrase to unlock or create the bier:") {
+      Ok(passphrase) => passphrase,
+      Err(err) => return Err(format!("{}",err)),
+    };
+    let bier_config: SecretsDBConfig = SecretsDBConfig { path: config.get("path"), hostname: "bazeries.bier".to_string(), passphrase: passphrase };
+    match SecretsDB::init(&bier_config,subsystems.add("secrets")) {
       Ok(()) => (),
       Err(err)  => return Err(format!("Failed to initialize vault: {}",err)),
     }
