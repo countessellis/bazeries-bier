@@ -1,28 +1,23 @@
-[package]
-name = "bazeries-biar"
+[workspace]
+members = ["bazeries-bier"]
+default-members = ["bazeries-bier"]
+resolver = "3"
+
+[workspace.package]
 license = "MIT"
 authors = ["Bethany Davis <ellis@despoena.com>"]
-description = "An AI API proxy with a key vault and request format conversion."
-repository = "https://github.com/countessellis/bazeries-biar"
+repository = "https://github.com/countessellis/bazeries"
 version = "0.1.0"
 edition = "2024"
-publish = false
 
-[lib]
-name = "bazeries_bier"
-path = "src/lib.rs"
-
-[dependencies]
+[workspace.dependencies]
+chrono = "0.4"
+ellis-std = { version = "0.1", path = "../ellis-std" }
 env_logger = "0.11"
 log = "0.4"
 mimalloc = "0.1"
 nu-ansi-term = "0.50"
 regex = "1.13"
-#ellis-std = { git = "https://github.com/countessellis/ellis-std", branch = "prime", features = ["secretsdb"] }
-ellis-std = { version = "0.1", path = "../ellis-std", features = ["secretsdb"] }
-
-[build-dependencies]
-chrono = "0.4"
 
 [profile.dev]
 opt-level = 1

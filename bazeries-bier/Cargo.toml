@@ -1,0 +1,24 @@
+[package]
+name = "bazeries-biar"
+description = "An AI API proxy with a key vault and request format conversion."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "bazeries_bier"
+path = "src/lib.rs"
+
+[dependencies]
+env_logger = { workspace = true }
+log = { workspace = true }
+mimalloc = { workspace = true }
+nu-ansi-term = { workspace = true }
+regex = { workspace = true }
+#ellis-std = { git = "https://github.com/countessellis/ellis-std", branch = "prime", features = ["secretsdb"] }
+ellis-std = { workspace = true, features = ["secretsdb"] }
+
+[build-dependencies]
+chrono = { workspace = true }
