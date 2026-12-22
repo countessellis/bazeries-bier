@@ -45,6 +45,20 @@ pub(crate) const DEFAULT_PATH:     &str    = "bazeries.bier";
 pub(crate) const DEFAULT_PROMPT:   &str    = "Bazeries' Bier> ";
 pub(crate) const DEFAULT_INTRO:    &str    = "Welcome to Bazeries' Bier!";
 pub(crate) const DEFAULT_KEY_SIZE: u32     = 8196;
+pub(crate) const BIER_SYNTAX:      &[&str] = &[
+  "new artifact",
+  "new secret",
+  "new cert",
+  "add artifact",
+  "add secret",
+  "insert artifact",
+  "insert secret",
+  "get artifact",
+  "get secret",
+  "list artifacts",
+  "list secrets",
+  "exit",
+];
 
 // Includes:
 pub(crate) const SPLASH_COLOUR:          u8    = 88;
