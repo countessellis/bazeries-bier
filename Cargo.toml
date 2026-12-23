@@ -7,7 +7,7 @@ resolver = "3"
 license = "MIT"
 authors = ["Bethany Davis <ellis@despoena.com>"]
 repository = "https://github.com/countessellis/bazeries"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 
 [workspace.dependencies]
