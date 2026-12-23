@@ -1,4 +1,4 @@
-![Bazeries' Bier](/resources/bazeriesbier-small.png)
+![Bazeries' Bier](/resources/bazeries-bier-small.png)
 
 ---
 ---
