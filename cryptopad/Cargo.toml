@@ -1,0 +1,26 @@
+[package]
+name = "cryptopad"
+description = "An encrypted notepad, in the spirit of the Palm Pilot app called Cryptopad"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cryptopad"
+path = "src/lib.rs"
+
+[dependencies]
+ctrlc = { workspace = true, features = ["termination"] }
+edit = { workspace = true }
+env_logger = { workspace = true }
+log = { workspace = true }
+mimalloc = { workspace = true }
+nu-ansi-term = { workspace = true }
+regex = { workspace = true }
+#ellis-std = { git = "https://github.com/countessellis/ellis-std", branch = "prime", features = ["secretsdb"] }
+ellis-std = { workspace = true, features = ["secretsdb"] }
+
+[build-dependencies]
+chrono = { workspace = true }
