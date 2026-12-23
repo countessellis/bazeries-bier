@@ -78,7 +78,7 @@ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "bazeries-biar"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "ellis-std",
@@ -262,7 +262,7 @@ dependencies = [
 
 [[package]]
 name = "cryptopad"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "ctrlc",
@@ -376,6 +376,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 [[package]]
 name = "ellis-std"
 version = "0.1.0"
+source = "git+https://github.com/countessellis/ellis-std?branch=prime#0ef8070c7ad1f85f1df631f2315113022deac247"
 dependencies = [
  "chrono",
  "crossbeam-channel",

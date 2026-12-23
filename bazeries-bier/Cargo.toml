@@ -17,7 +17,6 @@ log = { workspace = true }
 mimalloc = { workspace = true }
 nu-ansi-term = { workspace = true }
 regex = { workspace = true }
-#ellis-std = { git = "https://github.com/countessellis/ellis-std", branch = "prime", features = ["secretsdb","cert-auth"] }
 ellis-std = { workspace = true, features = ["secretsdb","cert-auth"] }
 
 [build-dependencies]
