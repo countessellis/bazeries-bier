@@ -117,6 +117,29 @@ impl Bier {
           }
         } else { SubsystemResponse::Error(format!("Type is required for get.")) }
       },
+      "delete" => {
+        if parts.len() > 1 {
+          match parts[1] {
+            "artifact" => {
+              if parts.len() >= 3 {
+                match SecretsDBClient::delete_artifact(&self.subsystems.channel("secrets"),&parts[2].to_string()) {
+                  Ok(()) => SubsystemResponse::Text(format!("Successfully deleted artifact named {}.",parts[2])),
+                  Err(err) => SubsystemResponse::Error(format!("Failed to delete artifact labeled '{}': {}",parts[2],err)),
+                }
+              } else { SubsystemResponse::Error(format!("Deleting an artifact requires a label.")) }
+            },
+            "secret" => {
+              if parts.len() >= 3 {
+                match SecretsDBClient::delete_secret(&self.subsystems.channel("secrets"),&parts[2].to_string()) {
+                  Ok(()) => SubsystemResponse::Text(format!("Successfully deleted secret named {}.",parts[2])),
+                  Err(err) => SubsystemResponse::Error(format!("Failed to delete secret labeled '{}': {}",parts[2],err)),
+                }
+              } else { SubsystemResponse::Error(format!("Deleting a secret requires a label.")) }
+            },
+            _ => SubsystemResponse::Error(format!("Getting {} {} not implemented.",util::get_article(parts[1]),parts[1])),
+          }
+        } else { SubsystemResponse::Error(format!("Type is required for delete.")) }
+      },
       "list" => {
         if parts.len() > 1 {
           match parts[1] {
@@ -136,7 +159,12 @@ impl Bier {
           }
         } else { SubsystemResponse::Error(format!("Type is required for list.")) }
       },
-      "exit" => SubsystemResponse::Exit,
+      "exit"|"quit" => {
+       match SecretsDBClient::exit(&self.subsystems.channel("secrets")) {
+         Ok(()) => SubsystemResponse::Exit,
+         Err(err) => SubsystemResponse::Error(format!("Failed to process database exit command: {}",err)),
+        }
+      },
       _ => {
         log::error!("Command {} not implemented.",command);
         SubsystemResponse::Error(format!("Command {} not implemented.",command))

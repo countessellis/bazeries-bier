@@ -55,13 +55,15 @@ pub(crate) const BIER_SYNTAX:      &[&str] = &[
   "insert secret",
   "get artifact",
   "get secret",
+  "delete artifact",
+  "delete secret",
   "list artifacts",
   "list secrets",
   "exit",
 ];
 
 // Includes:
-pub(crate) const SPLASH_COLOUR:          u8    = 88;
+pub(crate) const SPLASH_COLOUR:          u8    = 23;
 pub(crate) const SPLASH_PNG:             &[u8] = include_bytes!("../../resources/bazeries-bier.png");
 pub(crate) const SPLASH_TXT:             &str  = include_str!("../../resources/bazeries-bier.txt");
 pub(crate) const HELP_TEMPLATE:          &str  = include_str!("../../resources/help.tpl");
