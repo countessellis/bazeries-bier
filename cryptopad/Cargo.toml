@@ -16,7 +16,7 @@ ctrlc = { workspace = true, features = ["termination"] }
 edit = { workspace = true }
 env_logger = { workspace = true }
 log = { workspace = true }
-mimalloc = { workspace = true }
+mimalloc = { workspace = true, features = ["secure","override"] }
 nu-ansi-term = { workspace = true }
 regex = { workspace = true }
 ellis-std = { workspace = true, features = ["secretsdb"] }

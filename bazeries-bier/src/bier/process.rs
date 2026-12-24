@@ -160,10 +160,8 @@ impl Bier {
         } else { SubsystemResponse::Error(format!("Type is required for list.")) }
       },
       "exit"|"quit" => {
-       match SecretsDBClient::exit(&self.subsystems.channel("secrets")) {
-         Ok(()) => SubsystemResponse::Exit,
-         Err(err) => SubsystemResponse::Error(format!("Failed to process database exit command: {}",err)),
-        }
+        self.subsystems.exit_all();
+        SubsystemResponse::Exit
       },
       _ => {
         log::error!("Command {} not implemented.",command);

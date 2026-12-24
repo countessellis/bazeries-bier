@@ -34,6 +34,7 @@ impl Bier {
       Err(err)  => return Err(format!("Failed to initialize vault: {}",err)),
     }
     CLI::init(&config,BIER_SYNTAX,&listeners.add("cli"),&subsystems.add("cli"));
+    subsystems.finalize();
     Ok(Self {
       config:     config,
       subsystems: subsystems,
