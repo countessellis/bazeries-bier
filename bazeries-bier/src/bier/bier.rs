@@ -2,7 +2,10 @@
 use ellis_std::{
   collections::Config,
   databases::secretsdb::*,
-  interfaces::cli::CLI,
+  interfaces::{
+    cli::{CLI,CLIConfig},
+    CompletionDictionary,
+  },
 };
 
 use crate::config;
@@ -33,7 +36,8 @@ impl Bier {
       Ok(()) => (),
       Err(err)  => return Err(format!("Failed to initialize vault: {}",err)),
     }
-    CLI::init(&config,BIER_SYNTAX,&listeners.add("cli"),&subsystems.add("cli"));
+    let cli_config: CLIConfig = CLIConfig { prompt: config.get("prompt"), intro: config.get("intro"), syntax: CompletionDictionary::new(BIER_SYNTAX) };
+    CLI::init(&cli_config,&listeners.add("cli"),&subsystems.add("cli"));
     subsystems.finalize();
     Ok(Self {
       config:     config,
